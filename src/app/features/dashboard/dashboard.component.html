@@ -1,0 +1,16 @@
+<h1>Dashboard</h1>
+
+<label>Month:
+  <input type="month" [value]="month" (change)="onMonthChange($any($event.target).value)" />
+</label>
+
+<div class="cards">
+  <div class="card income"><span>Total Income</span><strong>{{ summary.totalIncome | currency }}</strong></div>
+  <div class="card expense"><span>Total Expenses</span><strong>{{ summary.totalExpenses | currency }}</strong></div>
+  <div class="card balance"><span>Current Balance</span><strong>{{ summary.balance | currency }}</strong></div>
+</div>
+
+<div class="chart-box">
+  <h3>Income vs Expenses</h3>
+  <canvas #chartCanvas></canvas>
+</div>

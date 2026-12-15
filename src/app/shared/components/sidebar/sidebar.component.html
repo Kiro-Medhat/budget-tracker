@@ -1,0 +1,6 @@
+<nav class="sidebar">
+  <h2>Budget Tracker</h2>
+  @for (l of links; track l.path) {
+    <a [routerLink]="l.path" routerLinkActive="active">{{ l.label }}</a>
+  }
+</nav>

@@ -1,0 +1,4 @@
+table { width: 100%; max-width: 700px; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+th { background: #eef1f8; }
+.neg { color: #e74c3c; }

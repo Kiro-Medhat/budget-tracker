@@ -1,0 +1,7 @@
+.cards { display: flex; gap: 16px; margin: 20px 0; flex-wrap: wrap; }
+.card { flex: 1; min-width: 180px; background: #fff; padding: 18px; border-radius: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.card strong { font-size: 24px; }
+.income strong { color: #2ecc71; }
+.expense strong { color: #e74c3c; }
+.balance strong { color: #4f7cff; }
+.chart-box { background: #fff; padding: 18px; border-radius: 12px; max-width: 600px; }
