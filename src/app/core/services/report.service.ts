@@ -21,7 +21,6 @@ export class ReportService {
   private http = inject(HttpClient);
   private api = 'http://localhost:3000';
 
-  // month = "2026-12" أو "" لكل الفترات
   getSummary(month: string): Observable<Summary> {
     return forkJoin({
       income: this.http.get<Income[]>(`${this.api}/income`),
@@ -37,7 +36,6 @@ export class ReportService {
     );
   }
 
-  // لكل شهر: دخل / مصاريف / صافي
   getMonthly(): Observable<MonthRow[]> {
     return forkJoin({
       income: this.http.get<Income[]>(`${this.api}/income`),

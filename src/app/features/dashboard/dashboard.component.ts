@@ -15,7 +15,7 @@ export class DashboardComponent implements OnInit {
 
   @ViewChild('chartCanvas', { static: true }) canvas!: ElementRef<HTMLCanvasElement>;
 
-  month = new Date().toISOString().slice(0, 7); // الشهر الحالي
+  month = new Date().toISOString().slice(0, 7);
   summary: Summary = { totalIncome: 0, totalExpenses: 0, balance: 0 };
   private chart?: Chart;
 

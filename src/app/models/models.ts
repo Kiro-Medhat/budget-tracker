@@ -3,7 +3,7 @@ export interface Expense {
   userId: number;
   amount: number;
   categoryId: number;
-  date: string; // "2026-12-13"
+  date: string;
   description: string;
   recurring?: boolean;
 }
@@ -20,7 +20,7 @@ export interface Income {
 export interface Budget {
   id?: number;
   userId: number;
-  month: string; // "2026-12"
+  month: string;
   totalLimit: number;
 }
 
