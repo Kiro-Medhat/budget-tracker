@@ -1,18 +1,58 @@
 {
   "income": [
-    { "id": 1, "userId": 1, "amount": 8000, "source": "Salary", "date": "2026-12-01", "description": "Monthly salary" },
-    { "id": 2, "userId": 1, "amount": 7500, "source": "Salary", "date": "2026-11-01", "description": "Monthly salary" }
+    {
+      "amount": 2,
+      "source": "salary",
+      "date": "2027-01-02",
+      "description": "Salary",
+      "id": "YQahFpexQDw"
+    }
   ],
   "expenses": [
-    { "id": 1, "userId": 1, "amount": 1200, "categoryId": 1, "date": "2026-12-03", "description": "Groceries", "recurring": false },
-    { "id": 2, "userId": 1, "amount": 600, "categoryId": 2, "date": "2026-12-05", "description": "Transport", "recurring": false },
-    { "id": 3, "userId": 1, "amount": 2000, "categoryId": 1, "date": "2026-11-10", "description": "Groceries", "recurring": false }
+    {
+      "id": "1",
+      "userId": 1,
+      "amount": 1200,
+      "categoryId": 1,
+      "date": "2026-12-03",
+      "description": "Groceries",
+      "recurring": false
+    },
+    {
+      "id": "2",
+      "userId": 1,
+      "amount": 600,
+      "categoryId": 2,
+      "date": "2026-12-05",
+      "description": "Transport",
+      "recurring": false
+    },
+    {
+      "id": "3",
+      "userId": 1,
+      "amount": 2000,
+      "categoryId": 1,
+      "date": "2026-11-10",
+      "description": "Groceries",
+      "recurring": false
+    }
   ],
   "budgets": [],
   "categories": [
-    { "id": 1, "userId": 1, "name": "Food", "type": "expense" },
-    { "id": 2, "userId": 1, "name": "Transport", "type": "expense" }
+    {
+      "id": "1",
+      "userId": 1,
+      "name": "Food",
+      "type": "expense"
+    },
+    {
+      "id": "2",
+      "userId": 1,
+      "name": "Transport",
+      "type": "expense"
+    }
   ],
   "goals": [],
-  "users": []
+  "users": [],
+  "$schema": "./node_modules/json-server/schema.json"
 }
