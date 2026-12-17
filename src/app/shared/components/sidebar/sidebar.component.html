@@ -1,0 +1,29 @@
+<nav class="sidebar">
+  <div class="brand">
+    <span class="logo">
+      <svg viewBox="0 0 24 24"><path d="M6 20v-6 M12 20V6 M18 20v-9" /></svg>
+    </span>
+    <span class="brand-name">Budget Tracker</span>
+  </div>
+
+  <p class="label">WORKSPACE</p>
+
+  <div class="menu">
+    @for (l of links; track l.path) {
+      <a [routerLink]="l.path" routerLinkActive="active">
+        <svg viewBox="0 0 24 24"><path [attr.d]="l.icon" /></svg>
+        {{ l.label }}
+      </a>
+    }
+  </div>
+
+  <button class="logout" (click)="logout()">
+    <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4 M16 17l5-5-5-5 M21 12H9" /></svg>
+    Logout
+  </button>
+
+  <div class="footer">
+    <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /></svg>
+    Personal workspace
+  </div>
+</nav>

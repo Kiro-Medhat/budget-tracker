@@ -1,0 +1,135 @@
+<div class="income-page">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div>
+      <h1>Income Management</h1>
+      <p>Manage and track your income</p>
+    </div>
+
+    <button class="add-btn" (click)="openForm()">
+      + Add Income
+    </button>
+  </div>
+
+  <!-- Total Income -->
+  <div class="summary-card">
+    <p>Total Income</p>
+    <h2>{{ totalIncome | currency:'USD' }}</h2>
+  </div>
+
+  <!-- Income Form -->
+  <div class="form-container" *ngIf="showForm">
+
+    <h2>{{ editingId ? 'Edit Income' : 'Add New Income' }}</h2>
+
+    <form [formGroup]="incomeForm" (ngSubmit)="saveIncome()">
+
+      <div class="form-group">
+        <label>Amount</label>
+        <input
+          type="number"
+          formControlName="amount"
+          placeholder="Enter amount">
+
+        <small *ngIf="incomeForm.get('amount')?.touched && incomeForm.get('amount')?.invalid">
+          Amount must be greater than zero.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Income Source</label>
+        <input
+          type="text"
+          formControlName="source"
+          placeholder="Salary, Business, Freelance">
+
+        <small *ngIf="incomeForm.get('source')?.touched && incomeForm.get('source')?.invalid">
+          Source is required.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" formControlName="date">
+
+        <small *ngIf="incomeForm.get('date')?.touched && incomeForm.get('date')?.invalid">
+          Date is required.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label>Description</label>
+        <textarea
+          formControlName="description"
+          placeholder="Enter description">
+        </textarea>
+      </div>
+
+      <div class="form-buttons">
+        <button type="submit" class="save-btn">
+          {{ editingId ? 'Update Income' : 'Save Income' }}
+        </button>
+
+        <button type="button" class="cancel-btn" (click)="closeForm()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Income History -->
+  <div class="table-container">
+
+    <h2>Income History</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>Amount</th>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let income of incomes">
+          <td>{{ income.source }}</td>
+
+          <td class="amount">
+            {{ income.amount | currency:'USD' }}
+          </td>
+
+          <td>{{ income.date }}</td>
+
+          <td>{{ income.description || '-' }}</td>
+
+          <td>
+            <button class="edit-btn" (click)="editIncome(income)">
+              Edit
+            </button>
+
+            <button
+              class="delete-btn"
+              (click)="deleteIncome(income.id!)">
+              Delete
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="incomes.length === 0">
+          <td colspan="5" class="empty">
+            No income records found.
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+  </div>
+
+</div>

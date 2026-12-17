@@ -1,0 +1,68 @@
+<div class="header">
+  <div>
+    <p class="eyebrow">PERSONAL FINANCE</p>
+    <h1>Dashboard</h1>
+    <p class="subtitle">Your income, spending, and balance at a glance.</p>
+  </div>
+
+  <label class="month">
+    <input type="month" [value]="month" (change)="onMonthChange($any($event.target).value)" />
+  </label>
+</div>
+
+<div class="cards">
+  <div class="card income">
+    <div class="card-top">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M7 17L17 7 M8 7h9v9" /></svg></span>
+      <span class="name">Total Income</span>
+    </div>
+    <strong>{{ summary.totalIncome | currency }}</strong>
+    <small>Money received this month</small>
+  </div>
+
+  <div class="card expense">
+    <div class="card-top">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M7 7l10 10 M17 8v9H8" /></svg></span>
+      <span class="name">Total Expenses</span>
+    </div>
+    <strong>{{ summary.totalExpenses | currency }}</strong>
+    <small>Money spent this month</small>
+  </div>
+
+  <div class="card balance">
+    <div class="card-top">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h13v4 M3 7v10a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z M16 14h2" /></svg></span>
+      <span class="name">Current Balance</span>
+    </div>
+    <strong>{{ summary.balance | currency }}</strong>
+    <small>Income minus expenses</small>
+  </div>
+</div>
+
+<div class="chart-box">
+  <div class="chart-head">
+    <div>
+      <h3>Income vs Expenses</h3>
+      <p>Weekly cash flow for {{ monthLabel }}</p>
+    </div>
+    <div class="legend">
+      <span><i class="dot green"></i>Income</span>
+      <span><i class="dot red"></i>Expenses</span>
+    </div>
+  </div>
+
+  <div class="chart-canvas">
+    <canvas #chartCanvas></canvas>
+  </div>
+
+  <p class="note">Amounts in USD</p>
+</div>
+
+<div class="banner">
+  <span class="banner-icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4" /></svg></span>
+  <div class="banner-text">
+    <strong>You kept {{ keptPercent | number: '1.0-1' }}% of your income</strong>
+    <small>That's the share left after expenses this month.</small>
+  </div>
+  <span class="banner-amount">{{ summary.balance >= 0 ? '+' : '' }}{{ summary.balance | currency }}</span>
+</div>

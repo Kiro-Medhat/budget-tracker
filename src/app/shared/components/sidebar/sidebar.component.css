@@ -1,0 +1,50 @@
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+  background: #0b1d4a;
+  color: #fff;
+  padding: 22px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; margin-bottom: 28px; }
+.logo {
+  width: 30px; height: 30px; border-radius: 9px; background: #2f5bea;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
+.brand-name { font-size: 14px; font-weight: 700; }
+
+.label { margin: 0 8px 8px; font-size: 9.5px; font-weight: 600; letter-spacing: 1.2px; color: #7f90ba; }
+
+.menu { display: flex; flex-direction: column; gap: 3px; }
+.menu a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 8px;
+  color: #b4c0de; text-decoration: none; font-size: 13px; font-weight: 500;
+  transition: background .15s, color .15s;
+}
+.menu a svg, .footer svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.menu a:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+.menu a.active { background: #1a3a8f; color: #fff; font-weight: 600; }
+
+.logout {
+  margin-top: auto; display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border: none; border-radius: 8px; background: transparent;
+  color: #f0a3ab; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.logout svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.logout:hover { background: rgba(239, 68, 68, .18); color: #fff; }
+
+.footer {
+  margin-top: 12px; padding: 14px 8px 0;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; color: #8d9cc2;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+@media (max-width: 768px) {
+  .sidebar { width: 100%; min-height: auto; }
+  .footer { display: none; }
+}
