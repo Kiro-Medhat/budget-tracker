@@ -8,7 +8,7 @@ export class GoalService {
   private http = inject(HttpClient);
   private url = 'http://localhost:3000/goals';
 
-  getAll(userId: number = 1): Observable<Goal[]> {
+  getAll(userId: number | string = 1): Observable<Goal[]> {
     return this.http.get<Goal[]>(`${this.url}?userId=${userId}`);
   }
 
