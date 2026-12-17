@@ -1,0 +1,130 @@
+<div class="expenses-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div>
+            <h1>Expense Management</h1>
+            <p>Manage and track your expenses</p>
+        </div>
+
+        <button class="add-btn" (click)="openForm()">
+            + Add Expense
+        </button>
+    </div>
+
+    <!-- Total Expenses -->
+    <div class="summary-card">
+        <p>Total Expenses</p>
+        <h2>{{ totalExpenses | currency:'USD' }}</h2>
+    </div>
+
+    <!-- Expense Form -->
+    <div class="form-container" *ngIf="showForm">
+
+        <h2>{{ editingId ? 'Edit Expense' : 'Add New Expense' }}</h2>
+
+        <form [formGroup]="expenseForm" (ngSubmit)="saveExpense()">
+
+            <div class="form-group">
+                <label>Amount</label>
+                <input type="number" formControlName="amount" placeholder="Enter amount">
+
+                <small *ngIf="expenseForm.get('amount')?.touched && expenseForm.get('amount')?.invalid">
+                    Amount must be greater than zero.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select formControlName="categoryId">
+                    <option value="" disabled>Select category</option>
+                    <option *ngFor="let category of categories" [value]="category.id">
+                        {{ category.name }}
+                    </option>
+                </select>
+
+                <small *ngIf="expenseForm.get('categoryId')?.touched && expenseForm.get('categoryId')?.invalid">
+                    Category is required.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" formControlName="date">
+
+                <small *ngIf="expenseForm.get('date')?.touched && expenseForm.get('date')?.invalid">
+                    Date is required.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <textarea formControlName="description" placeholder="Enter description">
+        </textarea>
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="save-btn">
+                    {{ editingId ? 'Update Expense' : 'Save Expense' }}
+                </button>
+
+                <button type="button" class="cancel-btn" (click)="closeForm()">
+                    Cancel
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Expense History -->
+    <div class="table-container">
+
+        <h2>Expense History</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr *ngFor="let expense of expenses">
+                    <td>{{ getCategoryName(expense.categoryId) }}</td>
+
+                    <td class="amount">
+                        {{ expense.amount | currency:'USD' }}
+                    </td>
+
+                    <td>{{ expense.date }}</td>
+
+                    <td>{{ expense.description || '-' }}</td>
+
+                    <td>
+                        <button class="edit-btn" (click)="editExpense(expense)">
+                            Edit
+                        </button>
+
+                        <button class="delete-btn" (click)="deleteExpense(expense.id!)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+
+                <tr *ngIf="expenses.length === 0">
+                    <td colspan="5" class="empty">
+                        No expense records found.
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>

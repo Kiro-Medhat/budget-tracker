@@ -1,0 +1,249 @@
+.expenses-page {
+    padding: 30px;
+    background: #f5f6fa;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+/* Page Header */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    color: #202b45;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #888;
+}
+
+/* Buttons */
+button {
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.add-btn,
+.save-btn {
+    background: #4169e1;
+    color: white;
+}
+
+.add-btn:hover,
+.save-btn:hover {
+    background: #3154c5;
+}
+
+/* Total Expenses Card */
+.summary-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 280px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.summary-card p {
+    color: #888;
+    font-size: 14px;
+}
+
+.summary-card h2 {
+    color: #e74c3c;
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+/* Form and Table Containers */
+.form-container,
+.table-container {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.form-container h2,
+.table-container h2 {
+    color: #202b45;
+    margin-bottom: 22px;
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Input and Select Fields */
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    outline: none;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #4169e1;
+    box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.12);
+}
+
+/* Description Textarea */
+.form-group textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-sizing: border-box;
+    outline: none;
+    resize: none;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group textarea:focus {
+    border-color: #4169e1;
+    box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.12);
+}
+
+.form-group textarea::placeholder,
+.form-group input::placeholder {
+    color: #aaa;
+}
+
+/* Validation Messages */
+.form-group small {
+    display: block;
+    color: #e74c3c;
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+/* Form Buttons */
+.form-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.cancel-btn {
+    background: #e5e7eb;
+    color: #333;
+}
+
+.cancel-btn:hover {
+    background: #d1d5db;
+}
+
+/* Expenses Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #f5f6fa;
+    color: #202b45;
+}
+
+.amount {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* Edit and Delete Buttons */
+.edit-btn {
+    background: #f1c40f;
+    margin-right: 6px;
+}
+
+.edit-btn:hover {
+    background: #d4ac0d;
+}
+
+.delete-btn {
+    background: #e74c3c;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+}
+
+/* Empty Table Message */
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #888;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .expenses-page {
+        padding: 15px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .summary-card {
+        width: auto;
+    }
+
+    .form-container,
+    .table-container {
+        padding: 18px;
+    }
+
+    .form-buttons {
+        flex-wrap: wrap;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 650px;
+    }
+}
