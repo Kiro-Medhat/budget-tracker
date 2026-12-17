@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { GoalService } from '../../../core/services/goal.service';
 import { Goal } from '../../../models/goal.model';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-goal-list',
@@ -52,9 +53,14 @@ import { Goal } from '../../../models/goal.model';
 export class GoalListComponent implements OnInit {
   private fb = inject(FormBuilder);
   private goalService = inject(GoalService);
+  private auth = inject(AuthService);
 
   goals: Goal[] = [];
   editingId: string | null = null;
+
+  get userId(): string | number {
+    return this.auth.currentUser?.id ?? 1;
+  }
 
   form = this.fb.nonNullable.group({
     title: ['', Validators.required],
@@ -68,7 +74,7 @@ export class GoalListComponent implements OnInit {
   }
 
   load() {
-    this.goalService.getAll().subscribe((data) => (this.goals = data));
+    this.goalService.getAll(this.userId).subscribe((data) => (this.goals = data));
   }
 
   progress(g: Goal): number {
@@ -78,7 +84,7 @@ export class GoalListComponent implements OnInit {
 
   save() {
     if (this.form.invalid) return;
-    const goal: Goal = { userId: 1, ...this.form.getRawValue() };
+    const goal: Goal = { ...this.form.getRawValue(), userId: this.userId };
     if (this.editingId !== null) {
       this.goalService.update({ ...goal, id: this.editingId }).subscribe(() => this.afterSave());
     } else {
