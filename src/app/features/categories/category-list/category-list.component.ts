@@ -1,7 +1,9 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Category } from '../../../models/models';
+import { forkJoin, of, switchMap } from 'rxjs';
 import { CategoryService } from '../../../core/services/category.service';
+import { ExpenseService } from '../../expenses/expense.service';
 
 @Component({
   selector: 'app-category-list',
@@ -94,6 +96,7 @@ import { CategoryService } from '../../../core/services/category.service';
 export class CategoryListComponent implements OnInit {
   private fb = inject(FormBuilder);
   private api = inject(CategoryService);
+  private expenseApi = inject(ExpenseService);
 
   categories: Category[] = [];
   visible: Category[] = [];
@@ -171,16 +174,21 @@ export class CategoryListComponent implements OnInit {
 
   remove(c: Category) {
     this.message = '';
-    this.api.isUsed(c.id!).subscribe(used => {
-      if (used) {
-        this.error = `"${c.name}" is used by existing expenses, so it cannot be deleted.`;
-        return;
-      }
-      if (!confirm(`Delete the category "${c.name}"?`)) return;
-      this.api.delete(c.id!).subscribe({
+    this.error = '';
+    this.api.getExpensesOf(c.id!).subscribe(expenses => {
+      const warning = expenses.length
+        ? `\n\n${expenses.length} expense(s) use this category and will be deleted too.`
+        : '';
+      if (!confirm(`Delete the category "${c.name}"?${warning}`)) return;
+
+      // delete the expenses of this category first, then the category itself
+      const deleteExpenses = expenses.length
+        ? forkJoin(expenses.map(e => this.expenseApi.deleteExpense(String(e.id))))
+        : of([]);
+
+      deleteExpenses.pipe(switchMap(() => this.api.delete(c.id!))).subscribe({
         next: () => {
           if (this.editingId === c.id) this.resetForm();
-          this.error = '';
           this.message = 'Category deleted.';
           this.load();
         },

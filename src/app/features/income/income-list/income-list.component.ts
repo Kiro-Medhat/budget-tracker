@@ -9,6 +9,7 @@ import {
 } from '@angular/forms';
 
 import { IncomeService } from '../income.service';
+import { CategoryService } from '../../../core/services/category.service';
 import { Income } from '../../../models/income.model';
 
 @Component({
@@ -36,9 +37,13 @@ export class IncomeListComponent implements OnInit {
 
   showForm = false;
 
+  // income sources shown in the dropdown (income categories)
+  sources: string[] = [];
+
   constructor(
     private fb: FormBuilder,
-    private incomeService: IncomeService
+    private incomeService: IncomeService,
+    private categoryService: CategoryService
   ) {}
 
   ngOnInit(): void {
@@ -58,7 +63,25 @@ export class IncomeListComponent implements OnInit {
 
     });
 
+    this.loadSources();
     this.loadIncomes();
+  }
+
+  // Load income sources (the income categories added in the Categories page)
+  loadSources(): void {
+
+    this.categoryService.getAll().subscribe({
+
+      next: (data) => {
+        this.sources = data
+          .filter(c => c.type === 'income')
+          .map(c => c.name);
+      },
+
+      error: (error) => console.error('Error loading income sources:', error)
+
+    });
+
   }
 
   // Load all incomes
@@ -98,7 +121,7 @@ export class IncomeListComponent implements OnInit {
 
     this.showForm = true;
     this.editingId = null;
-    this.incomeForm.reset();
+    this.incomeForm.reset({ amount: '', source: '', date: '', description: '' });
 
   }
 
@@ -107,7 +130,7 @@ export class IncomeListComponent implements OnInit {
 
     this.showForm = false;
     this.editingId = null;
-    this.incomeForm.reset();
+    this.incomeForm.reset({ amount: '', source: '', date: '', description: '' });
 
   }
 
@@ -171,6 +194,11 @@ export class IncomeListComponent implements OnInit {
 
     this.editingId = income.id;
     this.showForm = true;
+
+    // keep an old source (typed by hand before) selectable in the dropdown
+    if (income.source && !this.sources.includes(income.source)) {
+      this.sources.push(income.source);
+    }
 
     this.incomeForm.patchValue(income);
 

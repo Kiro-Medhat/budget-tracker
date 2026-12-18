@@ -23,6 +23,6 @@ ng serve                                              # terminal 2
 ```
 Open http://localhost:4200
 
-Demo account: `demo@demo.com` / `123456`
+The database starts empty: create an account from the Register page, then add your own data.
 
 > Note: json-server 0.17.4 deletes every record whose `userId` / `categoryId` points to something that does not exist. Keep the ids in `db.json` as numbers.

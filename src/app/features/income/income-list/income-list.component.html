@@ -39,10 +39,14 @@
 
       <div class="form-group">
         <label>Income Source</label>
-        <input
-          type="text"
-          formControlName="source"
-          placeholder="Salary, Business, Freelance">
+        <select formControlName="source">
+          <option value="" disabled>
+            {{ sources.length ? '' : 'No sources yet - add them in the Categories page' }}
+          </option>
+          <option *ngFor="let source of sources" [value]="source">
+            {{ source }}
+          </option>
+        </select>
 
         <small *ngIf="incomeForm.get('source')?.touched && incomeForm.get('source')?.invalid">
           Source is required.

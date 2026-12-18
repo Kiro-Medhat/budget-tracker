@@ -1,79 +1,75 @@
 {
   "income": [
     {
-      "id": 1,
-      "userId": 1,
-      "amount": 2,
-      "source": "salary",
-      "date": "2027-01-02",
-      "description": "Salary"
-    },
-    {
       "amount": 1200,
-      "source": "salary",
-      "date": "2026-12-02",
-      "description": null,
-      "userId": 2,
-      "id": 2
+      "source": "Salary",
+      "date": "2026-12-09",
+      "description": "",
+      "userId": 1,
+      "id": 1
     }
   ],
   "expenses": [
     {
-      "id": 1,
-      "userId": 1,
-      "amount": 1200,
+      "amount": 300,
       "categoryId": 1,
-      "date": "2026-12-03",
-      "description": "Groceries",
-      "recurring": false
-    },
-    {
-      "id": 2,
+      "date": "2026-12-21",
+      "description": "",
+      "recurring": false,
       "userId": 1,
-      "amount": 600,
-      "categoryId": 2,
-      "date": "2026-12-05",
-      "description": "Transport",
-      "recurring": false
-    },
-    {
-      "id": 3,
-      "userId": 1,
-      "amount": 2000,
-      "categoryId": 1,
-      "date": "2026-11-10",
-      "description": "Groceries",
-      "recurring": false
+      "id": 1
     }
   ],
-  "budgets": [],
+  "budgets": [
+    {
+      "month": "2026-12",
+      "totalLimit": 5000,
+      "userId": 1,
+      "id": 1
+    }
+  ],
   "categories": [
     {
-      "id": 1,
-      "userId": 1,
       "name": "Food",
-      "type": "expense"
+      "type": "expense",
+      "userId": 1,
+      "id": 1
     },
     {
-      "id": 2,
-      "userId": 1,
       "name": "Transport",
-      "type": "expense"
+      "type": "expense",
+      "userId": 1,
+      "id": 2
+    },
+    {
+      "name": "Salary",
+      "type": "income",
+      "userId": 1,
+      "id": 3
+    },
+    {
+      "name": "Extra",
+      "type": "income",
+      "userId": 1,
+      "id": 4
     }
   ],
-  "goals": [],
-  "users": [
+  "goals": [
     {
-      "id": 1,
-      "name": "Demo User",
-      "email": "demo@demo.com",
-      "passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
-    },
+      "title": "Laptop",
+      "targetAmount": 2000,
+      "savedAmount": 1000,
+      "deadline": "2026-12-31",
+      "userId": 1,
+      "id": 1
+    }
+  ],
+  "users": [
     {
       "name": "Kiro",
       "email": "kirollos.medhat2005@gmail.com",
       "passwordHash": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
-      "id": 2
+      "id": 1
     }
   ]
 }

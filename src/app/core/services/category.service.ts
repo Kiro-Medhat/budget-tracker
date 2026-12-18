@@ -34,6 +34,11 @@ export class CategoryService {
     return this.http.delete<void>(`${this.api}/categories/${id}`);
   }
 
+  /** Expenses of the logged-in user that use this category. */
+  getExpensesOf(id: number): Observable<Expense[]> {
+    return this.http.get<Expense[]>(`${this.api}/expenses?userId=${this.userId}&categoryId=${id}`);
+  }
+
   /** True when at least one expense uses this category (so it must not be deleted). */
   isUsed(id: number): Observable<boolean> {
     return this.http
